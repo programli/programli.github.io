@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费在线二维码生成器 - 支持微信/支付宝打赏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 二维码生成器</h1>
+            <p class="subtitle">免费、快速、在线生成二维码 - 支持中文-英文或数字，中文必须完全是中文内容。</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="qr-text">输入内容：</label>
+                <textarea 
+                    id="qr-text" 
+                    placeholder="输入网址、文字、联系方式等内容...（支持约 500 个汉字）"
+                    rows="4"
+                >物业通知</textarea>
+                
+                <div class="options">
+                    <label>
+                        <span>二维码尺寸：</span>
+                        <select id="qr-size">
+                            <option value="200">小 (200x200)</option>
+                            <option value="300" selected>中 (300x300)</option>
+                            <option value="400">大 (400x400)</option>
+                            <option value="500">超大 (500x500)</option>
+                        </select>
+                    </label>
+                </div>
+
+                <button id="generate-btn" class="btn-primary">生成二维码</button>
+            </div>
+
+            <div class="result-section" id="result-section" style="display: none;">
+                <h2>生成的二维码：</h2>
+                <div class="qr-result">
+                    <div id="qrcode"></div>
+                </div>
+                <button id="download-btn" class="btn-secondary">下载二维码</button>
+            </div>
+        </main>
+
+        <!-- 打赏区域 -->
+        <section class="donation-section">
+            <h2>☕ 请我喝杯咖啡</h2>
+            <p class="donation-text">
+                本工具完全免费使用！如果你觉得好用，欢迎打赏支持～
+            </p>
+            <div class="payment-qr">
+                <img src="payment.jpg" alt="微信支付收款码">
+            </div>
+            <p class="payment-hint">
+                <span class="wechat-icon">💚</span> 微信支付
+            </p>
+            <p class="donation-hint">
+                任意金额都是对我的鼓励 ❤️
+            </p>
+        </section>
+
+        <footer>
+            <p>
+                💡 提示：生成的二维码可用于个人名片、网址分享、收款码等场景<br>
+                ✅ 支持中文编码（UTF-8）<br>
+                📦 本项目开源在 
+                <a href="https://github.com/program-li/qrcode-generator" target="_blank">GitHub</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- 使用本地 QRCode.js 库 -->
+    <script src="qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
